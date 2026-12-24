@@ -739,13 +739,19 @@ export function LandingContent() {
             Sem cartão e sem pedir senha do gov.br.
           </p>
           <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a
-              href="#diagnostico"
-              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-white px-6 text-[14px] font-semibold text-[#141618] transition-colors hover:bg-[#f4f4f6] sm:w-auto"
+            <button
+              type="button"
+              onClick={() => {
+                document.getElementById("diagnostico")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                if (window.location.hash) {
+                  window.history.replaceState(null, "", window.location.pathname + window.location.search);
+                }
+              }}
+              className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-white px-6 text-[14px] font-semibold text-[#141618] transition-colors hover:bg-[#f4f4f6] sm:w-auto"
             >
               Diagnosticar meu CNPJ
               <ArrowRight className="h-4 w-4" />
-            </a>
+            </button>
             <Link
               href="/entrar?tipo=assessoria"
               className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-white/15 px-6 text-[14px] font-semibold text-white transition-colors hover:bg-white/25 sm:w-auto"

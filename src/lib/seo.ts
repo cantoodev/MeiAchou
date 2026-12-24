@@ -4,9 +4,18 @@ const DEFAULT_SITE_URL = "https://meiachou.com.br";
  * URL pública canônica da aplicação (usada em metadataBase, sitemap, robots e JSON-LD).
  */
 export function getSiteUrl(): string {
+  const vercelProdUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim()
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL.trim()}`
+    : "";
+  const vercelUrl = process.env.VERCEL_URL?.trim()
+    ? `https://${process.env.VERCEL_URL.trim()}`
+    : "";
+
   const raw =
     process.env.NEXT_PUBLIC_APP_URL?.trim() ||
     process.env.BETTER_AUTH_URL?.trim() ||
+    vercelProdUrl ||
+    vercelUrl ||
     DEFAULT_SITE_URL;
 
   try {
@@ -19,10 +28,10 @@ export function getSiteUrl(): string {
 
 export const SEO_DEFAULTS = {
   siteName: "Mei Achou",
-  titleDefault: "Mei Achou — Licitações e Compras Públicas para MEI, ME e EPP no Brasil",
+  titleDefault: "Mei Achou — Licitações certas para o seu CNPJ",
   titleTemplate: "%s | Mei Achou",
   description:
-    "Encontre licitações e dispensas eletrônicas do PNCP compatíveis com o CNAE do seu CNPJ em todos os 27 estados. Calcule preço com margem, acompanhe certidões e evite pegadinhas sem senha do gov.br.",
+    "Radar de licitações do PNCP nos 27 estados para MEI, ME, EPP e Assessorias. Encontre editais compatíveis, calcule sua margem e acompanhe certidões sem senha do gov.br.",
   keywords: [
     "licitações para MEI",
     "como vender para o governo",

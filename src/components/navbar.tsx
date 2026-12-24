@@ -3,6 +3,7 @@ import { NavbarScrollBlur } from "@/components/navbar-scroll-blur";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { TestCnpjCta } from "@/components/test-cnpj-cta";
 import { BrandLogoLink } from "@/components/brand-logo-link";
+import { SectionScrollLink } from "@/components/section-scroll-link";
 
 interface NavbarProps {
   variant?: "public" | "app" | "admin" | "minimal";
@@ -49,30 +50,30 @@ export function Navbar({ variant = "public", isAuthenticated = false }: NavbarPr
             >
               {(variant === "public" || variant === "minimal") && (
                 <>
-                  <Link
-                    href="/#diagnostico"
-                    className="rounded-full px-3.5 py-1.5 transition-colors hover:bg-white/10 hover:text-white"
+                  <SectionScrollLink
+                    sectionId="diagnostico"
+                    className="cursor-pointer rounded-full px-3.5 py-1.5 transition-colors hover:bg-white/10 hover:text-white"
                   >
                     Diagnóstico
-                  </Link>
-                  <Link
-                    href="/#como-funciona"
-                    className="rounded-full px-3.5 py-1.5 transition-colors hover:bg-white/10 hover:text-white"
+                  </SectionScrollLink>
+                  <SectionScrollLink
+                    sectionId="como-funciona"
+                    className="cursor-pointer rounded-full px-3.5 py-1.5 transition-colors hover:bg-white/10 hover:text-white"
                   >
                     Como funciona
-                  </Link>
-                  <Link
-                    href="/#planos"
-                    className="rounded-full px-3.5 py-1.5 transition-colors hover:bg-white/10 hover:text-white"
+                  </SectionScrollLink>
+                  <SectionScrollLink
+                    sectionId="planos"
+                    className="cursor-pointer rounded-full px-3.5 py-1.5 transition-colors hover:bg-white/10 hover:text-white"
                   >
                     Planos
-                  </Link>
-                  <Link
-                    href="/#duvidas"
-                    className="rounded-full px-3.5 py-1.5 transition-colors hover:bg-white/10 hover:text-white"
+                  </SectionScrollLink>
+                  <SectionScrollLink
+                    sectionId="duvidas"
+                    className="cursor-pointer rounded-full px-3.5 py-1.5 transition-colors hover:bg-white/10 hover:text-white"
                   >
                     Dúvidas
-                  </Link>
+                  </SectionScrollLink>
                 </>
               )}
 
@@ -86,7 +87,7 @@ export function Navbar({ variant = "public", isAuthenticated = false }: NavbarPr
                     Painel
                   </BrandLogoLink>
                   <Link
-                    href="/#inicio"
+                    href="/"
                     className="rounded-full px-4 py-1.5 transition-colors hover:text-white"
                   >
                     Consulta CNPJ
