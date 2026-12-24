@@ -7,6 +7,8 @@ export class ResendEmailSender implements EmailSender {
   async send(message: EmailMessage): Promise<EmailSendResult> {
     const env = getServerEnv();
     const isProd = env.NODE_ENV === "production";
+    const allowSandboxFallback =
+      !isProd || process.env.ENABLE_SANDBOX_MAGIC_LINK_LOGS === "true";
 
     if (!env.RESEND_API_KEY) {
       return { sent: false, externalId: null, mode: "dev_noop" };
@@ -38,11 +40,11 @@ export class ResendEmailSender implements EmailSender {
         name?: string;
       } | null;
 
-      // Em desenvolvimento, se o domínio ainda não foi verificado no Resend (403/422),
-      // faz fallback para dev_noop para não bloquear testes locais com outros e-mails.
-      if (!isProd && (res.status === 403 || res.status === 422)) {
+      // Em dev ou homologação temporária (ENABLE_SANDBOX_MAGIC_LINK_LOGS=true),
+      // faz fallback para dev_noop quando o Resend bloqueia domínio não verificado (403/422).
+      if (allowSandboxFallback && (res.status === 403 || res.status === 422)) {
         console.warn(
-          `[DEV ONLY] Resend recusou o envio para ${message.to} (HTTP ${res.status}${errBody?.message ? `: ${errBody.message}` : ""}). Usando fallback local.`,
+          `[SANDBOX FALLBACK] Resend recusou o envio para ${message.to} (HTTP ${res.status}${errBody?.message ? `: ${errBody.message}` : ""}). Usando fallback nos logs.`,
         );
         return { sent: false, externalId: null, mode: "dev_noop" };
       }

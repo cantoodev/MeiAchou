@@ -12,6 +12,8 @@ let authInstance: ReturnType<typeof createAuth> | null = null;
 function createAuth() {
   const env = getServerEnv();
   const isProd = env.NODE_ENV === "production";
+  const allowSandboxLogs =
+    !isProd || process.env.ENABLE_SANDBOX_MAGIC_LINK_LOGS === "true";
   const emailSender = new ResendEmailSender();
 
   return betterAuth({
@@ -86,16 +88,16 @@ function createAuth() {
             },
           });
 
-          if (!isProd) {
+          if (allowSandboxLogs) {
             const statusLabel =
               delivery.mode === "resend"
                 ? "enviado via Resend"
-                : "fallback local — copie o link abaixo";
+                : "fallback sandbox — copie o link abaixo";
             console.info(
               [
                 "",
                 "============================================================",
-                `[DEV ONLY] Magic Link (${statusLabel})`,
+                `[MAGIC LINK] (${statusLabel})`,
                 `E-mail: ${email}`,
                 `Link:   ${url}`,
                 "============================================================",
