@@ -1,0 +1,31 @@
+# Dependências
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js
+.next/
+out/
+build/
+
+# Testes e cobertura
+coverage/
+playwright-report/
+test-results/
+
+# Variáveis de ambiente e segredos (NUNCA versionar)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Logs e SO
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts

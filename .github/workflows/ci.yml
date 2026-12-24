@@ -1,0 +1,48 @@
+name: CI — Qualidade e Segurança
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Typecheck, Testes, Audit e Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Instalar dependências (lockfile travado)
+        run: npm ci
+
+      - name: TypeScript strict (typecheck)
+        run: npm run typecheck
+
+      - name: Testes automatizados (Vitest + isolamento multi-tenant)
+        run: npm run test
+
+      - name: Auditoria de dependências (high/critical)
+        run: npm audit --audit-level=high
+
+      - name: Build de produção Next.js
+        env:
+          NEXT_PUBLIC_APP_URL: http://localhost:3000
+          BETTER_AUTH_SECRET: ci-build-only-placeholder-secret-32-chars-min
+          RATE_LIMIT_PEPPER: ci-build-only-placeholder-pepper-32-chars-min
+        run: npm run build
